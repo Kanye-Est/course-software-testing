@@ -17,7 +17,9 @@ We test sequences that cross existing feature boundaries. Each sequence first es
 | [T09-05](05-variant-navigation.md) | Follow the product link from a nondefault-variant cart row | L/Black/$36 becomes M/White/$24 | Round-trip state consistency | 3/3 |
 | [T09-06](06-login-stock-boundary.md) | Merge two valid carts at the published stock limit | A stock-2 variant becomes a quantity-4 cart row | White-box branches and boundary values | 3/3 |
 
-The techniques describe how inputs and sequences are selected. Source inspection is also included in each document to explain the observed failure; none of the scripts changes application source, calls internal APIs, or writes the database directly. Baseline files are unchanged.
+Three [additional cases](additional/README.md) cover keyboard search, overlapping quantity updates, and late cart responses. They have a separate configuration and run command. The two cart cases control network timing without changing request or response contents.
+
+The techniques describe how inputs and sequences are selected. Source inspection is also included in each document to explain the observed failure. The scripts create business state through the UI and do not change application source or write the database directly. The additional cart cases only control the timing of existing requests. Baseline files are unchanged.
 
 ## Requirements and reference basis
 

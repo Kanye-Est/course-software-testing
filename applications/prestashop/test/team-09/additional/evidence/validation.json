@@ -1,0 +1,355 @@
+{
+  "target_source_revision": "024c2bcef427351918168a0eb414cf907822b4ac",
+  "started_at_utc": "2026-11-26T06:59:19.379Z",
+  "environment": {
+    "node": "25.2.1",
+    "playwright": "1.65.1",
+    "chromium": "156.0.8078.4",
+    "workers": 1,
+    "retries": 0,
+    "fresh_context_per_test": true
+  },
+  "summary": {
+    "executions": 9,
+    "intended_assertion_failures": 9,
+    "setup_failures": 0,
+    "repetitions_per_case": 3
+  },
+  "timing_controls": {
+    "T09-07": "350 ms between Tab and Enter",
+    "T09-08": "600 ms added to each UI-generated PATCH request",
+    "T09-09": "Hold one unchanged GET response until deletion and its newer GET complete; then deliver the older response"
+  },
+  "reference_basis": "Existing course requirements and successful control operations; no independent reference deployment was executed.",
+  "runs": [
+    {
+      "case": "T09-07",
+      "title": "T09-07: search suggestion disappears after keyboard focus",
+      "repeat": 0,
+      "status": "failed",
+      "retry": 0,
+      "duration_ms": 3741,
+      "assertion": "Error: Tab then Enter should open the focused product suggestion\n\nexpect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'Hummingbird detail t-shirt', exact: true })\nExpected: visible\nTimeout: 2500ms\nError: element(s) not found\n\nCall log:\n  - Tab then Enter should open the focused product suggestion getByRole('heading', { name: 'Hummingbird detail t-shirt', exact: true }) with timeout 2500ms\n  - waiting for getByRole('heading', { name: 'Hummingbird detail t-shirt', exact: true })\n",
+      "observations": {
+        "before": {
+          "mouseControl": "opened the expected product",
+          "suggestions": "Hummingbird detail t-shirt"
+        },
+        "after": {
+          "suggestionCount": 0,
+          "focused": "BODY",
+          "focusedAfterTab": {
+            "tag": "BUTTON",
+            "text": "Hummingbird detail t-shirt"
+          },
+          "pathname": "/"
+        }
+      }
+    },
+    {
+      "case": "T09-07",
+      "title": "T09-07: search suggestion disappears after keyboard focus",
+      "repeat": 1,
+      "status": "failed",
+      "retry": 0,
+      "duration_ms": 3782,
+      "assertion": "Error: Tab then Enter should open the focused product suggestion\n\nexpect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'Hummingbird detail t-shirt', exact: true })\nExpected: visible\nTimeout: 2500ms\nError: element(s) not found\n\nCall log:\n  - Tab then Enter should open the focused product suggestion getByRole('heading', { name: 'Hummingbird detail t-shirt', exact: true }) with timeout 2500ms\n  - waiting for getByRole('heading', { name: 'Hummingbird detail t-shirt', exact: true })\n",
+      "observations": {
+        "before": {
+          "mouseControl": "opened the expected product",
+          "suggestions": "Hummingbird detail t-shirt"
+        },
+        "after": {
+          "suggestionCount": 0,
+          "focused": "BODY",
+          "focusedAfterTab": {
+            "tag": "BUTTON",
+            "text": "Hummingbird detail t-shirt"
+          },
+          "pathname": "/"
+        }
+      }
+    },
+    {
+      "case": "T09-07",
+      "title": "T09-07: search suggestion disappears after keyboard focus",
+      "repeat": 2,
+      "status": "failed",
+      "retry": 0,
+      "duration_ms": 4555,
+      "assertion": "Error: Tab then Enter should open the focused product suggestion\n\nexpect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'Hummingbird detail t-shirt', exact: true })\nExpected: visible\nTimeout: 2500ms\nError: element(s) not found\n\nCall log:\n  - Tab then Enter should open the focused product suggestion getByRole('heading', { name: 'Hummingbird detail t-shirt', exact: true }) with timeout 2500ms\n  - waiting for getByRole('heading', { name: 'Hummingbird detail t-shirt', exact: true })\n",
+      "observations": {
+        "before": {
+          "mouseControl": "opened the expected product",
+          "suggestions": "Hummingbird detail t-shirt"
+        },
+        "after": {
+          "suggestionCount": 0,
+          "focused": "BODY",
+          "focusedAfterTab": {
+            "tag": "BUTTON",
+            "text": "Hummingbird detail t-shirt"
+          },
+          "pathname": "/"
+        }
+      }
+    },
+    {
+      "case": "T09-08",
+      "title": "T09-08: two quick cart increments lose one increase",
+      "repeat": 0,
+      "status": "failed",
+      "retry": 0,
+      "duration_ms": 4720,
+      "assertion": "Error: Two accepted Increase quantity clicks should change 1 to 3\n\nexpect(locator).toHaveValue(expected) failed\n\nLocator:  getByRole('row', { name: 'Hummingbird cart t-shirt', exact: true }).getByRole('spinbutton', { name: 'Quantity', exact: true })\nExpected: \"3\"\nReceived: \"2\"\nTimeout:  2500ms\n\nCall log:\n  - Two accepted Increase quantity clicks should change 1 to 3 getByRole('row', { name: 'Hummingbird cart t-shirt', exact: true }).getByRole('spinbutton', { name: 'Quantity', exact: true }) with timeout 2500ms\n  - waiting for getByRole('row', { name: 'Hummingbird cart t-shirt', exact: true }).getByRole('spinbutton', { name: 'Quantity', exact: true })\n    9 \u00d7 locator resolved to <input min=\"1\" value=\"2\" type=\"number\" aria-label=\"Quantity\" class=\"w-16 rounded border border-slate-300 px-2 py-1\"/>\n      - unexpected value \"2\"\n",
+      "observations": {
+        "before": {
+          "spacedClicksControl": "1 -> 2 -> 3",
+          "resetQuantity": "1"
+        },
+        "after": {
+          "sent": [
+            2,
+            2
+          ],
+          "statuses": [
+            200,
+            200
+          ],
+          "completed": 2,
+          "cartReads": 2,
+          "quantity": "2",
+          "subtotal": "$50.00",
+          "total": "$55.00"
+        },
+        "reload-control": {
+          "quantity": "2"
+        }
+      }
+    },
+    {
+      "case": "T09-08",
+      "title": "T09-08: two quick cart increments lose one increase",
+      "repeat": 1,
+      "status": "failed",
+      "retry": 0,
+      "duration_ms": 4837,
+      "assertion": "Error: Two accepted Increase quantity clicks should change 1 to 3\n\nexpect(locator).toHaveValue(expected) failed\n\nLocator:  getByRole('row', { name: 'Hummingbird cart t-shirt', exact: true }).getByRole('spinbutton', { name: 'Quantity', exact: true })\nExpected: \"3\"\nReceived: \"2\"\nTimeout:  2500ms\n\nCall log:\n  - Two accepted Increase quantity clicks should change 1 to 3 getByRole('row', { name: 'Hummingbird cart t-shirt', exact: true }).getByRole('spinbutton', { name: 'Quantity', exact: true }) with timeout 2500ms\n  - waiting for getByRole('row', { name: 'Hummingbird cart t-shirt', exact: true }).getByRole('spinbutton', { name: 'Quantity', exact: true })\n    9 \u00d7 locator resolved to <input min=\"1\" value=\"2\" type=\"number\" aria-label=\"Quantity\" class=\"w-16 rounded border border-slate-300 px-2 py-1\"/>\n      - unexpected value \"2\"\n",
+      "observations": {
+        "before": {
+          "spacedClicksControl": "1 -> 2 -> 3",
+          "resetQuantity": "1"
+        },
+        "after": {
+          "sent": [
+            2,
+            2
+          ],
+          "statuses": [
+            200,
+            200
+          ],
+          "completed": 2,
+          "cartReads": 2,
+          "quantity": "2",
+          "subtotal": "$50.00",
+          "total": "$55.00"
+        },
+        "reload-control": {
+          "quantity": "2"
+        }
+      }
+    },
+    {
+      "case": "T09-08",
+      "title": "T09-08: two quick cart increments lose one increase",
+      "repeat": 2,
+      "status": "failed",
+      "retry": 0,
+      "duration_ms": 5833,
+      "assertion": "Error: Two accepted Increase quantity clicks should change 1 to 3\n\nexpect(locator).toHaveValue(expected) failed\n\nLocator:  getByRole('row', { name: 'Hummingbird cart t-shirt', exact: true }).getByRole('spinbutton', { name: 'Quantity', exact: true })\nExpected: \"3\"\nReceived: \"2\"\nTimeout:  2500ms\n\nCall log:\n  - Two accepted Increase quantity clicks should change 1 to 3 getByRole('row', { name: 'Hummingbird cart t-shirt', exact: true }).getByRole('spinbutton', { name: 'Quantity', exact: true }) with timeout 2500ms\n  - waiting for getByRole('row', { name: 'Hummingbird cart t-shirt', exact: true }).getByRole('spinbutton', { name: 'Quantity', exact: true })\n    9 \u00d7 locator resolved to <input min=\"1\" value=\"2\" type=\"number\" aria-label=\"Quantity\" class=\"w-16 rounded border border-slate-300 px-2 py-1\"/>\n      - unexpected value \"2\"\n",
+      "observations": {
+        "before": {
+          "spacedClicksControl": "1 -> 2 -> 3",
+          "resetQuantity": "1"
+        },
+        "after": {
+          "sent": [
+            2,
+            2
+          ],
+          "statuses": [
+            200,
+            200
+          ],
+          "completed": 2,
+          "cartReads": 2,
+          "quantity": "2",
+          "subtotal": "$50.00",
+          "total": "$55.00"
+        },
+        "reload-control": {
+          "quantity": "2"
+        }
+      }
+    },
+    {
+      "case": "T09-09",
+      "title": "T09-09: an older cart response brings back a deleted row",
+      "repeat": 0,
+      "status": "failed",
+      "retry": 0,
+      "duration_ms": 1596,
+      "assertion": "Error: A completed deletion must not be undone by an older read response\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 1",
+      "observations": {
+        "before": {
+          "quantity": 1
+        },
+        "deleted": {
+          "cartRows": 0,
+          "heldResponse": {
+            "count": 2,
+            "subtotal": 50,
+            "total": 55,
+            "items": [
+              {
+                "name": "Hummingbird cart t-shirt",
+                "quantity": 2
+              }
+            ]
+          }
+        },
+        "after": {
+          "cartRows": 1,
+          "header": "Cart (2)",
+          "total": "$55.00"
+        },
+        "reload-control": {
+          "cartRows": 0,
+          "total": "$0.00"
+        }
+      }
+    },
+    {
+      "case": "T09-09",
+      "title": "T09-09: an older cart response brings back a deleted row",
+      "repeat": 1,
+      "status": "failed",
+      "retry": 0,
+      "duration_ms": 2586,
+      "assertion": "Error: A completed deletion must not be undone by an older read response\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 1",
+      "observations": {
+        "before": {
+          "quantity": 1
+        },
+        "deleted": {
+          "cartRows": 0,
+          "heldResponse": {
+            "count": 2,
+            "subtotal": 50,
+            "total": 55,
+            "items": [
+              {
+                "name": "Hummingbird cart t-shirt",
+                "quantity": 2
+              }
+            ]
+          }
+        },
+        "after": {
+          "cartRows": 1,
+          "header": "Cart (2)",
+          "total": "$55.00"
+        },
+        "reload-control": {
+          "cartRows": 0,
+          "total": "$0.00"
+        }
+      }
+    },
+    {
+      "case": "T09-09",
+      "title": "T09-09: an older cart response brings back a deleted row",
+      "repeat": 2,
+      "status": "failed",
+      "retry": 0,
+      "duration_ms": 3030,
+      "assertion": "Error: A completed deletion must not be undone by an older read response\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 1",
+      "observations": {
+        "before": {
+          "quantity": 1
+        },
+        "deleted": {
+          "cartRows": 0,
+          "heldResponse": {
+            "count": 2,
+            "subtotal": 50,
+            "total": 55,
+            "items": [
+              {
+                "name": "Hummingbird cart t-shirt",
+                "quantity": 2
+              }
+            ]
+          }
+        },
+        "after": {
+          "cartRows": 1,
+          "header": "Cart (2)",
+          "total": "$55.00"
+        },
+        "reload-control": {
+          "cartRows": 0,
+          "total": "$0.00"
+        }
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "t09-07-before.png",
+      "sha256": "ba96dd420463dfdbcf04c45b617d33612e356813a211e6dc63b7e9f00dd16deb",
+      "source_attachment": "before"
+    },
+    {
+      "file": "t09-07-after.png",
+      "sha256": "cbcfc2c01d7f098d0bebc26c8ed9113437f9034f80e36d1c61061a5177a0ebed",
+      "source_attachment": "after"
+    },
+    {
+      "file": "t09-08-before.png",
+      "sha256": "adb19e5eda3bfdd33df502d7f8ca6555ffb35c1d338410bd4c0e3a0850c18317",
+      "source_attachment": "before"
+    },
+    {
+      "file": "t09-08-after.png",
+      "sha256": "7b16f2435212c1ceb08112d574b1e94a401bfa7c71bc3b9e5d2181a920abb829",
+      "source_attachment": "after"
+    },
+    {
+      "file": "t09-08-reload-control.png",
+      "sha256": "453f774ce23ec69fc658b897717ddcd76d7640f6ac3bb4df4c49bc969bb1b628",
+      "source_attachment": "reload-control"
+    },
+    {
+      "file": "t09-09-before.png",
+      "sha256": "adb19e5eda3bfdd33df502d7f8ca6555ffb35c1d338410bd4c0e3a0850c18317",
+      "source_attachment": "before"
+    },
+    {
+      "file": "t09-09-deleted.png",
+      "sha256": "dda4cc815d160f1d6d2c1bea029acdb94361dbcc3a934476b15536c4530d5f5e",
+      "source_attachment": "deleted"
+    },
+    {
+      "file": "t09-09-after.png",
+      "sha256": "453f774ce23ec69fc658b897717ddcd76d7640f6ac3bb4df4c49bc969bb1b628",
+      "source_attachment": "after"
+    },
+    {
+      "file": "t09-09-reload-control.png",
+      "sha256": "dda4cc815d160f1d6d2c1bea029acdb94361dbcc3a934476b15536c4530d5f5e",
+      "source_attachment": "reload-control"
+    }
+  ]
+}
