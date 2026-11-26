@@ -1,0 +1,406 @@
+{
+  "target_repository": "https://github.com/code-philia/course-software-testing",
+  "target_commit": "024c2bcef427351918168a0eb414cf907822b4ac",
+  "requirement_blob_sha": "61c7474f3728ccd3294b122344268fcd73e89f8f",
+  "run_started_at_utc": "2026-11-26T05:52:42.079Z",
+  "duration_seconds": 107.451,
+  "environment": {
+    "platform": "Linux",
+    "node": "25.2.1",
+    "playwright": "1.65.1",
+    "chromium": "156.0.8078.4",
+    "base_url": "http://127.0.0.1:4709",
+    "workers": 1,
+    "retries": 0,
+    "repeat_each": 3
+  },
+  "reference_deployment_executed": false,
+  "oracle": "Existing requirement text and stated cross-flow invariants; baseline sources reviewed for coverage. Independent reference deployment not supplied.",
+  "runner_expected_exit_code": 1,
+  "cases": [
+    {
+      "id": "T09-01",
+      "title": "T09-01 repeated Add to cart must increase the existing quantity",
+      "reproduced": 3,
+      "attempted": 3,
+      "runs": [
+        {
+          "repeat": 0,
+          "runner_status": "failed",
+          "failure_at_intended_assertion": true,
+          "assertion": "Two deliberate additions of one unit must produce two units",
+          "observations": {
+            "before": {
+              "addClicks": 1,
+              "header": "Cart (1)"
+            },
+            "after": {
+              "addClicks": 2,
+              "quantity": "1",
+              "subtotal": "$25.00",
+              "total": "$30.00"
+            }
+          }
+        },
+        {
+          "repeat": 1,
+          "runner_status": "failed",
+          "failure_at_intended_assertion": true,
+          "assertion": "Two deliberate additions of one unit must produce two units",
+          "observations": {
+            "before": {
+              "addClicks": 1,
+              "header": "Cart (1)"
+            },
+            "after": {
+              "addClicks": 2,
+              "quantity": "1",
+              "subtotal": "$25.00",
+              "total": "$30.00"
+            }
+          }
+        },
+        {
+          "repeat": 2,
+          "runner_status": "failed",
+          "failure_at_intended_assertion": true,
+          "assertion": "Two deliberate additions of one unit must produce two units",
+          "observations": {
+            "before": {
+              "addClicks": 1,
+              "header": "Cart (1)"
+            },
+            "after": {
+              "addClicks": 2,
+              "quantity": "1",
+              "subtotal": "$25.00",
+              "total": "$30.00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T09-02",
+      "title": "T09-02 a second completed purchase must create a new order",
+      "reproduced": 3,
+      "attempted": 3,
+      "runs": [
+        {
+          "repeat": 0,
+          "runner_status": "failed",
+          "failure_at_intended_assertion": true,
+          "assertion": "A new cart and independently completed checkout must not return the previous order",
+          "observations": {
+            "first-order": {
+              "email": "team09-repeat-order-6f9e0e36-2c2@example.com",
+              "firstReference": "PS-MUWNR39F941"
+            },
+            "second-order": {
+              "email": "team09-repeat-order-6f9e0e36-2c2@example.com",
+              "firstReference": "PS-MUWNR39F941",
+              "secondReference": "PS-MUWNR39F941"
+            }
+          }
+        },
+        {
+          "repeat": 1,
+          "runner_status": "failed",
+          "failure_at_intended_assertion": true,
+          "assertion": "A new cart and independently completed checkout must not return the previous order",
+          "observations": {
+            "first-order": {
+              "email": "team09-repeat-order-e5fbc5cb-c95@example.com",
+              "firstReference": "PS-MUWNRV0W866"
+            },
+            "second-order": {
+              "email": "team09-repeat-order-e5fbc5cb-c95@example.com",
+              "firstReference": "PS-MUWNRV0W866",
+              "secondReference": "PS-MUWNRV0W866"
+            }
+          }
+        },
+        {
+          "repeat": 2,
+          "runner_status": "failed",
+          "failure_at_intended_assertion": true,
+          "assertion": "A new cart and independently completed checkout must not return the previous order",
+          "observations": {
+            "first-order": {
+              "email": "team09-repeat-order-4eb42107-9a6@example.com",
+              "firstReference": "PS-MUWNSMKI246"
+            },
+            "second-order": {
+              "email": "team09-repeat-order-4eb42107-9a6@example.com",
+              "firstReference": "PS-MUWNSMKI246",
+              "secondReference": "PS-MUWNSMKI246"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T09-03",
+      "title": "T09-03 editing shipping details must preserve a separate invoice selection",
+      "reproduced": 3,
+      "attempted": 3,
+      "runs": [
+        {
+          "repeat": 0,
+          "runner_status": "failed",
+          "failure_at_intended_assertion": true,
+          "assertion": "Editing Home must not change the separate Office invoice selection",
+          "observations": {
+            "before": {
+              "email": "team09-invoice-bb963ba7-532@example.com",
+              "shipping": "Home",
+              "invoice": "Office"
+            },
+            "after": {
+              "useSameAddress": false,
+              "homeInvoiceSelected": true,
+              "officeInvoiceSelected": false
+            }
+          }
+        },
+        {
+          "repeat": 1,
+          "runner_status": "failed",
+          "failure_at_intended_assertion": true,
+          "assertion": "Editing Home must not change the separate Office invoice selection",
+          "observations": {
+            "before": {
+              "email": "team09-invoice-3d9bc9ab-0a3@example.com",
+              "shipping": "Home",
+              "invoice": "Office"
+            },
+            "after": {
+              "useSameAddress": false,
+              "homeInvoiceSelected": true,
+              "officeInvoiceSelected": false
+            }
+          }
+        },
+        {
+          "repeat": 2,
+          "runner_status": "failed",
+          "failure_at_intended_assertion": true,
+          "assertion": "Editing Home must not change the separate Office invoice selection",
+          "observations": {
+            "before": {
+              "email": "team09-invoice-66fc3116-a46@example.com",
+              "shipping": "Home",
+              "invoice": "Office"
+            },
+            "after": {
+              "useSameAddress": false,
+              "homeInvoiceSelected": true,
+              "officeInvoiceSelected": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T09-04",
+      "title": "T09-04 registering during a shopping flow must preserve the existing cart",
+      "reproduced": 3,
+      "attempted": 3,
+      "runs": [
+        {
+          "repeat": 0,
+          "runner_status": "failed",
+          "failure_at_intended_assertion": true,
+          "assertion": "Registering a new customer neither removes nor purchases the existing cart item",
+          "observations": {
+            "before": {
+              "header": "Cart (1)"
+            },
+            "after": {
+              "email": "team09-cart-registration-88b3f630-041@example.com",
+              "header": "Cart (0)",
+              "productRows": 0,
+              "summary": "Items subtotal\n$0.00\nShipping\n$0.00\nTotal\n$0.00\n\nTotal including tax"
+            }
+          }
+        },
+        {
+          "repeat": 1,
+          "runner_status": "failed",
+          "failure_at_intended_assertion": true,
+          "assertion": "Registering a new customer neither removes nor purchases the existing cart item",
+          "observations": {
+            "before": {
+              "header": "Cart (1)"
+            },
+            "after": {
+              "email": "team09-cart-registration-1eb8746a-94c@example.com",
+              "header": "Cart (0)",
+              "productRows": 0,
+              "summary": "Items subtotal\n$0.00\nShipping\n$0.00\nTotal\n$0.00\n\nTotal including tax"
+            }
+          }
+        },
+        {
+          "repeat": 2,
+          "runner_status": "failed",
+          "failure_at_intended_assertion": true,
+          "assertion": "Registering a new customer neither removes nor purchases the existing cart item",
+          "observations": {
+            "before": {
+              "header": "Cart (1)"
+            },
+            "after": {
+              "email": "team09-cart-registration-46b8416c-97a@example.com",
+              "header": "Cart (0)",
+              "productRows": 0,
+              "summary": "Items subtotal\n$0.00\nShipping\n$0.00\nTotal\n$0.00\n\nTotal including tax"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T09-05",
+      "title": "T09-05 returning from cart to the selected product must retain its variant",
+      "reproduced": 3,
+      "attempted": 3,
+      "runs": [
+        {
+          "repeat": 0,
+          "runner_status": "failed",
+          "failure_at_intended_assertion": true,
+          "assertion": "The product link in the L/Black cart row must preserve that selected variant",
+          "observations": {
+            "before": {
+              "selectedVariant": "L / Black",
+              "unitPrice": "$36.00"
+            },
+            "after": {
+              "size": "M",
+              "blackSelected": false,
+              "salePrice": "$24.00"
+            }
+          }
+        },
+        {
+          "repeat": 1,
+          "runner_status": "failed",
+          "failure_at_intended_assertion": true,
+          "assertion": "The product link in the L/Black cart row must preserve that selected variant",
+          "observations": {
+            "before": {
+              "selectedVariant": "L / Black",
+              "unitPrice": "$36.00"
+            },
+            "after": {
+              "size": "M",
+              "blackSelected": false,
+              "salePrice": "$24.00"
+            }
+          }
+        },
+        {
+          "repeat": 2,
+          "runner_status": "failed",
+          "failure_at_intended_assertion": true,
+          "assertion": "The product link in the L/Black cart row must preserve that selected variant",
+          "observations": {
+            "before": {
+              "selectedVariant": "L / Black",
+              "unitPrice": "$36.00"
+            },
+            "after": {
+              "size": "M",
+              "blackSelected": false,
+              "salePrice": "$24.00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T09-06",
+      "title": "T09-06 signing in must not merge cart quantities beyond variant stock",
+      "reproduced": 3,
+      "attempted": 3,
+      "runs": [
+        {
+          "repeat": 0,
+          "runner_status": "failed",
+          "failure_at_intended_assertion": true,
+          "assertion": "Two individually valid carts must not merge into more units than the selected variant has in stock",
+          "observations": {
+            "stock-boundary-control": {
+              "availableStock": 2,
+              "requested": 3,
+              "alert": "Insufficient stock for the selected quantity"
+            },
+            "before": {
+              "email": "team09-stock-merge-36f8bbe6-13c@example.com",
+              "accountCartUnits": 2,
+              "guestCartUnits": 2,
+              "availableStock": 2
+            },
+            "after": {
+              "email": "team09-stock-merge-36f8bbe6-13c@example.com",
+              "availableStock": 2,
+              "mergedQuantity": 4,
+              "row": "Hummingbird detail t-shirt\nSize: L\nColor: Black\n\t\n$36.00\n\t\nIncrease quantity\nDecrease quantity\n\t\n$144.00\n\tDelete"
+            }
+          }
+        },
+        {
+          "repeat": 1,
+          "runner_status": "failed",
+          "failure_at_intended_assertion": true,
+          "assertion": "Two individually valid carts must not merge into more units than the selected variant has in stock",
+          "observations": {
+            "stock-boundary-control": {
+              "availableStock": 2,
+              "requested": 3,
+              "alert": "Insufficient stock for the selected quantity"
+            },
+            "before": {
+              "email": "team09-stock-merge-6be995ff-1b6@example.com",
+              "accountCartUnits": 2,
+              "guestCartUnits": 2,
+              "availableStock": 2
+            },
+            "after": {
+              "email": "team09-stock-merge-6be995ff-1b6@example.com",
+              "availableStock": 2,
+              "mergedQuantity": 4,
+              "row": "Hummingbird detail t-shirt\nSize: L\nColor: Black\n\t\n$36.00\n\t\nIncrease quantity\nDecrease quantity\n\t\n$144.00\n\tDelete"
+            }
+          }
+        },
+        {
+          "repeat": 2,
+          "runner_status": "failed",
+          "failure_at_intended_assertion": true,
+          "assertion": "Two individually valid carts must not merge into more units than the selected variant has in stock",
+          "observations": {
+            "stock-boundary-control": {
+              "availableStock": 2,
+              "requested": 3,
+              "alert": "Insufficient stock for the selected quantity"
+            },
+            "before": {
+              "email": "team09-stock-merge-34f14dfe-156@example.com",
+              "accountCartUnits": 2,
+              "guestCartUnits": 2,
+              "availableStock": 2
+            },
+            "after": {
+              "email": "team09-stock-merge-34f14dfe-156@example.com",
+              "availableStock": 2,
+              "mergedQuantity": 4,
+              "row": "Hummingbird detail t-shirt\nSize: L\nColor: Black\n\t\n$36.00\n\t\nIncrease quantity\nDecrease quantity\n\t\n$144.00\n\tDelete"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
